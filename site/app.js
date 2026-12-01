@@ -28,3 +28,25 @@ if (copyButton && address && status && navigator.clipboard) {
     }
   });
 }
+
+const edgeflow = document.getElementById('inside-edgeflow');
+if (edgeflow) {
+  const controls = edgeflow.querySelector('.edgeflow-modes');
+  const buttons = controls.querySelectorAll('[data-edgeflow-mode]');
+  const views = edgeflow.querySelectorAll('[data-edgeflow-view]');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+
+      for (const control of buttons) control.setAttribute('aria-pressed', String(control === button));
+      for (const view of views) {
+        const selected = view.dataset.edgeflowView === button.dataset.edgeflowMode;
+        view.hidden = !selected;
+        view.classList.toggle('edgeflow-transition', selected);
+      }
+    });
+  }
+
+  controls.hidden = false;
+}

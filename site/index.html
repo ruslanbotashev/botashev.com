@@ -15,9 +15,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Ruslan Botashev | Software Engineer & Technical Leader</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=c817306ddaa4">
+  <link rel="stylesheet" href="styles.css?v=8651ca023606">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://botashev.com/#profile","url":"https://botashev.com/","name":"Ruslan Botashev | Software Engineer & Technical Leader","mainEntity":{"@id":"https://botashev.com/#person"}},{"@type":"Person","@id":"https://botashev.com/#person","name":"Ruslan Botashev","url":"https://botashev.com/","email":"mailto:mail@ruslanbotashev.com","sameAs":["https://www.linkedin.com/in/botashev/"],"knowsAbout":["Software engineering","Infrastructure automation","Production AI agents","Networking","DevOps"],"image":"https://botashev.com/assets/ruslan-botashev.jpg","alumniOf":{"@type":"CollegeOrUniversity","name":"Saint-Petersburg State University Information Technologies, Mechanic and Optics (University ITMO)"}}]}</script>
-  <script type="module" src="app.js?v=38e5799c7612"></script>
+  <script type="module" src="app.js?v=21363ad29bb5"></script>
 </head>
 <body class="portfolio">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -36,12 +36,50 @@
         <div class="profile-copy">
           <h1 class="name" id="profile-name">Ruslan Botashev</h1>
           <p class="role">Software engineer &amp; technical leader</p>
-          <p class="intro">I build software for infrastructure and network operations. My work spans Salesforce Edge, the AWS global network, and the software that ran an internet provider.</p>
+          <p class="intro">I build infrastructure automation platforms, network recovery software, and production AI agents.</p>
         </div>
         <figure class="portrait">
           <img src="assets/ruslan-botashev.jpg" alt="Ruslan Botashev" width="800" height="800" decoding="async">
           <figcaption>Springfield, Missouri</figcaption>
         </figure>
+      </section>
+
+      <section id="inside-edgeflow" class="inside-edgeflow" aria-labelledby="inside-edgeflow-title">
+        <header class="edgeflow-heading">
+          <h2 id="inside-edgeflow-title">Inside EdgeFlow</h2>
+          <a href="work/edgeflow/">Read the case study</a>
+        </header>
+        <div class="edgeflow-modes" hidden role="group" aria-label="Explore how EdgeFlow works">
+          <button type="button" data-edgeflow-mode="reuse" aria-pressed="true" aria-controls="inside-edgeflow-flow">Reuse</button>
+          <button type="button" data-edgeflow-mode="incidents" aria-pressed="false" aria-controls="inside-edgeflow-flow">Incidents</button>
+          <button type="button" data-edgeflow-mode="releases" aria-pressed="false" aria-controls="inside-edgeflow-flow">Releases</button>
+        </div>
+        <div id="inside-edgeflow-flow" class="edgeflow-output" aria-live="polite">
+          <div class="edgeflow-view" data-edgeflow-view="reuse">
+            <ol class="edgeflow-path" aria-label="Reusable operations">
+              <li><span>Integrate</span><strong>Service clients</strong></li>
+              <li><span>Compose</span><strong>Operation catalog</strong></li>
+              <li><span>Run</span><strong>Airflow workflows</strong></li>
+            </ol>
+            <p>Engineers could build an operation once and compose it into multiple workflows.</p>
+          </div>
+          <div class="edgeflow-view" data-edgeflow-view="incidents" hidden>
+            <ol class="edgeflow-path" aria-label="Incident response">
+              <li><span>Detect</span><strong>PagerDuty alert</strong></li>
+              <li><span>Triage</span><strong>Select a recovery action</strong></li>
+              <li><span>Review</span><strong>Human approval if needed</strong></li>
+            </ol>
+            <p>PagerDuty kept its escalation timer independent of EdgeFlow.</p>
+          </div>
+          <div class="edgeflow-view" data-edgeflow-view="releases" hidden>
+            <ol class="edgeflow-path" aria-label="Guarded releases">
+              <li><span>Start</span><strong>Engineer initiates release</strong></li>
+              <li><span>Coordinate</span><strong>Release workflow</strong></li>
+              <li><span>Deploy</span><strong>Guarded rollout</strong></li>
+            </ol>
+            <p>AI assessed release health, PagerDuty incidents stopped progression, and change owners validated their changes.</p>
+          </div>
+        </div>
       </section>
 
       <div class="layout">
@@ -53,11 +91,17 @@
             <ul class="case-list" role="list">
               <li class="case" id="edgeflow">
                 <a class="case-link" data-case="edgeflow" href="work/edgeflow/">EdgeFlow</a>
-                <p class="case-summary">A general-purpose automation platform for engineering operations.</p>
+                <p class="case-summary">I built the Python core of a general-purpose automation platform for engineering operations and led its delivery into production.</p>
               </li>
-              <li class="case" id="ai-operations"><a class="case-link" data-case="ai" href="work/production-ai/">Edge Harness &amp; OnCall Force</a></li>
+              <li class="case" id="ai-operations">
+                <a class="case-link" data-case="ai" href="work/production-ai/">Edge Harness &amp; OnCall Force</a>
+                <p class="case-summary">Production agents for engineering operations and an AI-assisted on-call console.</p>
+              </li>
               <li class="case" id="temporal"><a class="case-link" data-case="temporal" href="work/temporal-host-operations/">Linux host operations with Temporal</a></li>
-              <li class="case"><a class="case-link" data-case="releases" href="work/salesforce-guarded-releases/">Guarded Salesforce Edge releases</a></li>
+              <li class="case">
+                <a class="case-link" data-case="releases" href="work/salesforce-guarded-releases/">Guarded Salesforce Edge releases</a>
+                <p class="case-summary">Hands-on work fell from approximately 60 to 2 hours per two-week release-owner rotation.</p>
+              </li>
             </ul>
           </section>
 
@@ -66,7 +110,7 @@
             <ul class="case-list" role="list">
               <li class="case" id="aws">
                 <a class="case-link" data-case="aws" href="work/aws-network-remediation/">AWS global network remediation</a>
-                <p class="case-summary">Guarded recovery for interface and BGP failures on the Border/Backbone network.</p>
+                <p class="case-summary">I built guarded recovery for interface and BGP failures on the global Border/Backbone network, reducing associated downtime by more than 80%.</p>
               </li>
               <li class="case" id="ibm"><a class="case-link" data-case="ibm" href="work/ibm-network-automation/">IBM network tools &amp; automation</a></li>
             </ul>
@@ -93,6 +137,7 @@
             <div><dt><img class="employer-logo" src="assets/logos/ibm.png" alt="" width="1034" height="780" decoding="async">IBM</dt><dd>2014–2016</dd></div>
             <div><dt><img class="employer-logo" src="assets/logos/arbital.png" alt="" width="200" height="198" decoding="async">Arbital ISP</dt><dd>2006–2014</dd></div>
           </dl>
+          <a class="experience-link" href="#experience">Full experience</a>
           <nav class="contact" aria-label="Contact links">
             <a href="mailto:mail@ruslanbotashev.com">Email</a>
             <a href="https://www.linkedin.com/in/botashev/">LinkedIn</a>
@@ -101,10 +146,9 @@
         </aside>
       </div>
 
-      <nav class="background-links" aria-label="More background">
-        <a href="#experience">Full experience</a>
+      <div class="background-links">
         <a href="#press">Arbital press coverage</a>
-      </nav>
+      </div>
 
       <section class="detail-section" id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
