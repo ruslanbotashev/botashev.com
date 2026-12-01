@@ -117,8 +117,18 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
 .aside { background: var(--panel); padding: 14px 16px; border-block-start: 2px solid var(--trace); }
 .history { margin-block: 8px 5px; }
-.history div { display: flex; flex-wrap: wrap; gap: 0 10px; justify-content: space-between; padding-block: 4px; }
+.history div { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; justify-content: space-between; padding-block: 4px; }
 .history dt { font-weight: 650; }
+.history dt, .career-company { display: flex; align-items: center; gap: 8px; }
+.employer-logo {
+  display: block;
+  flex: none;
+  inline-size: 42px;
+  block-size: 28px;
+  padding: 3px;
+  background: light-dark(transparent, #f7faf6);
+  object-fit: contain;
+}
 .history dt, .history dd { font-size: .875rem; }
 .history dd { color: var(--muted); font-variant-numeric: tabular-nums; }
 .contact { column-gap: 12px; }
