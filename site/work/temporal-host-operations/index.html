@@ -8,14 +8,25 @@
   <title>Temporal Host Operations at Salesforce — Ruslan Botashev</title>
   <meta name="description" content="A security constraint became a new operational platform.">
   <link rel="canonical" href="https://botashev.com/work/temporal-host-operations/">
+  <meta property="og:site_name" content="botashev.com">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Temporal Host Operations at Salesforce — Ruslan Botashev">
   <meta property="og:description" content="A security constraint became a new operational platform.">
   <meta property="og:url" content="https://botashev.com/work/temporal-host-operations/">
   <meta property="og:image" content="https://botashev.com/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ruslan Botashev, software engineer and technical leader, open to US Remote. Salesforce, AWS, and IBM.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Temporal Host Operations at Salesforce — Ruslan Botashev">
+  <meta name="twitter:description" content="A security constraint became a new operational platform.">
+  <meta name="twitter:image" content="https://botashev.com/assets/social-card.png">
+  <meta name="twitter:image:alt" content="Ruslan Botashev, software engineer and technical leader, open to US Remote. Salesforce, AWS, and IBM.">
+  <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../../favicon.ico" sizes="32x32">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../styles.css?v=0f70ba8b35e6">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="stylesheet" href="../../styles.css?v=ae5243341f6f">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://botashev.com/work/temporal-host-operations/#case","headline":"Temporal Host Operations at Salesforce","description":"A security constraint became a new operational platform.","mainEntityOfPage":"https://botashev.com/work/temporal-host-operations/","author":{"@id":"https://botashev.com/#person"}}</script>
 </head>
 <body class="case-page">
@@ -29,7 +40,24 @@
       <p class="eyebrow">Salesforce / Workflow-based host operations</p>
       <h1 id="case-title">Host operations without<br>direct server access.</h1>
       <p class="case-lead">A security constraint became a new operational platform.</p>
-      <h2>The trigger</h2><p>Security requirements removed direct access to the Salesforce Edge team's Linux servers. Engineers still needed a dependable way to perform host operations.</p><h2>End-to-end delivery</h2><p>I led the response from design through production. I deployed Temporal through Puppet and developed the Temporal workflows that replaced all operations on the team's Linux bare-metal hosts running Docker Compose.</p><h2>The result</h2><p>Workflow-based automation replaced direct host operations. Temporal deployment and workflow implementation were distinct pieces of my engineering contribution.</p><div class="case-result"><p><strong>Owned from design through production.</strong></p><small>The confirmed scope is the team's Linux/Docker Compose hosts. This is a separate platform from EdgeFlow and its managed-Airflow workflows.</small></div>
+      <h2>The trigger</h2>
+      <p>Security requirements removed direct access to the Salesforce Edge team's Linux bare-metal servers running Docker Compose. Engineers still needed a dependable way to perform host operations.</p>
+      <h2>What was built</h2>
+      <p>I owned the project from the beginning through production. I deployed Temporal through Puppet, and I wrote the workflows that replaced direct operations on those hosts. Those are separate pieces of work: Puppet is how Temporal was deployed, and the workflows are what perform the host operations.</p>
+      <div class="inside-edgeflow" aria-label="From lost server access to workflow-based host operations">
+        <div class="edgeflow-view">
+          <ol class="edgeflow-path">
+            <li><span>Block</span><strong>Direct access removed</strong></li>
+            <li><span>Deploy</span><strong>Temporal through Puppet</strong></li>
+            <li><span>Operate</span><strong>Host-operation workflows</strong></li>
+          </ol>
+          <p>Puppet deploys Temporal. The workflows are written separately.</p>
+        </div>
+      </div>
+      <h2>Guardrails</h2>
+      <p>After direct access was removed, host operations on the team's Linux bare-metal servers running Docker Compose ran as Temporal workflows.</p>
+      <p>The deployment and the workflows stay distinct, and this platform stays separate from EdgeFlow and from the managed Airflow workflows used there.</p>
+      <div class="case-result"><p><strong>Owned from design through production.</strong></p><small>Workflows replaced direct operations on the team's Linux bare-metal hosts running Docker Compose.</small></div>
       <p class="case-tags">Temporal · Puppet · Linux · Docker Compose · Platform engineering</p>
 
     </article>
@@ -37,7 +65,9 @@
       <a href="../../#work">All case studies</a>
       <a href="../../assets/Ruslan-Botashev-CV.pdf?v=c760c6fb476e" download>Download CV</a>
       <a href="mailto:mail@ruslanbotashev.com">Email</a>
+      <a href="https://www.linkedin.com/in/botashev/">LinkedIn</a>
       <a href="https://t.me/ruslanbotashev" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://github.com/ruslanbotashev">GitHub</a>
     </div>
   </main>
 </body>
