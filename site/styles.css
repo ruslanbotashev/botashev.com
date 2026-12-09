@@ -270,10 +270,6 @@ a:hover {
   opacity: 0.88;
 }
 
-.nav-pill .cv-full {
-  margin-right: 0.28em;
-}
-
 /* Hero */
 .hero {
   display: grid;
@@ -421,7 +417,7 @@ a:hover {
 }
 
 .metric-val {
-  font-size: clamp(24px, 2.15vw, 31px);
+  font-size: clamp(1.5rem, 2.2vw, 1.85rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -1123,38 +1119,46 @@ a:hover {
 
 @media (max-width: 760px) {
   .site-header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "brand actions"
-      "nav nav";
-    gap: 14px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
     padding: 16px 0 14px;
   }
 
   .brand {
-    grid-area: brand;
+    order: 1;
+    font-size: 15px;
+    white-space: nowrap;
   }
 
   .header-actions {
-    grid-area: actions;
-  }
-
-  .nav-pill .cv-full {
-    display: none;
+    order: 2;
+    gap: 8px;
+    flex-shrink: 0;
   }
 
   .nav-pill {
     padding: 8px 14px;
+    font-size: 12.5px;
+    white-space: nowrap;
   }
 
   .site-nav {
-    grid-area: nav;
+    order: 3;
+    width: 100%;
     margin-left: 0;
-    gap: 8px 20px;
+    gap: 8px 16px;
     flex-wrap: wrap;
+    justify-content: space-between;
     padding-top: 12px;
     border-top: 1px solid var(--border);
+  }
+
+  .site-nav a {
+    font-size: 13.5px;
+    white-space: nowrap;
   }
 
   .cards-grid {
