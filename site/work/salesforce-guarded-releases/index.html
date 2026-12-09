@@ -3,55 +3,115 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7faf6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#172426" media="(prefers-color-scheme: dark)">
-  <title>AI-Assisted Guarded Releases for Salesforce Edge — Ruslan Botashev</title>
+  <meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0D11" media="(prefers-color-scheme: dark)">
+  <title>AI-Assisted Guarded Releases for Salesforce Edge | Ruslan Botashev</title>
   <meta name="description" content="Let any team member own a release. Make the process safer with AI-assisted checks.">
   <link rel="canonical" href="https://botashev.com/work/salesforce-guarded-releases/">
   <meta property="og:site_name" content="botashev.com">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="AI-Assisted Guarded Releases for Salesforce Edge — Ruslan Botashev">
+  <meta property="og:title" content="AI-Assisted Guarded Releases for Salesforce Edge | Ruslan Botashev">
   <meta property="og:description" content="Let any team member own a release. Make the process safer with AI-assisted checks.">
   <meta property="og:url" content="https://botashev.com/work/salesforce-guarded-releases/">
-  <meta property="og:image" content="https://botashev.com/assets/social-card.png">
+  <meta property="og:image" content="https://botashev.com/assets/social-card.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ruslan Botashev, software engineer and technical leader, open to US Remote. Salesforce, AWS, and IBM.">
+  <meta property="og:image:alt" content="Ruslan Botashev, Software Engineer and Founder. Platform Engineering, DevOps, AI Agents in Production. IBM, AWS, Salesforce and Monigrid.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AI-Assisted Guarded Releases for Salesforce Edge — Ruslan Botashev">
+  <meta name="twitter:title" content="AI-Assisted Guarded Releases for Salesforce Edge | Ruslan Botashev">
   <meta name="twitter:description" content="Let any team member own a release. Make the process safer with AI-assisted checks.">
-  <meta name="twitter:image" content="https://botashev.com/assets/social-card.png">
-  <meta name="twitter:image:alt" content="Ruslan Botashev, software engineer and technical leader, open to US Remote. Salesforce, AWS, and IBM.">
+  <meta name="twitter:image" content="https://botashev.com/assets/social-card.png?v=2">
+  <meta name="twitter:image:alt" content="Ruslan Botashev, Software Engineer and Founder. Platform Engineering, DevOps, AI Agents in Production. IBM, AWS, Salesforce and Monigrid.">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preload" href="../../assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../../favicon.ico" sizes="32x32">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
-  <link rel="stylesheet" href="../../styles.css?v=ae5243341f6f">
+  <link rel="stylesheet" href="../../styles.css?v=002e7be8947b">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://botashev.com/work/salesforce-guarded-releases/#case","headline":"AI-Assisted Guarded Releases for Salesforce Edge","description":"Let any team member own a release. Make the process safer with AI-assisted checks.","mainEntityOfPage":"https://botashev.com/work/salesforce-guarded-releases/","author":{"@id":"https://botashev.com/#person"}}</script>
+  <script type="module" src="../../app.js?v=45aa5a00ac3b"></script>
 </head>
 <body class="case-page">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header case-header site-frame">
-    <a class="domain" href="../../">botashev.com</a>
-    <a class="back-link" href="../../#work">All case studies</a>
-  </header>
-  <main id="main" tabindex="-1">
-    <article id="case-content" aria-labelledby="case-title">
-      <p class="eyebrow">Salesforce / EdgeFlow release engineering</p>
-      <h1 id="case-title">AI-assisted guarded releases<br>for Salesforce Edge.</h1>
-      <p class="case-lead">Let any team member own a release. Make the process safer with AI-assisted checks.</p>
-      <h2>Release ownership was the bottleneck</h2><p>The Salesforce Edge release process was complex enough that only members of the operations team could run it. A dedicated release owner spent a two-week rotation focused almost entirely on releases.</p><p>My primary goal was to make release ownership a team capability: any team member should be able to lead the process with AI assistance. The second goal was to make releases safer. Edge is Salesforce's tier-0 traffic entry point, where a faulty rollout could disrupt Salesforce globally.</p><h2>A shared, AI-assisted release process</h2><p>I originated and implemented the release automation as a major use case of <a data-case="edgeflow" href="../edgeflow/">EdgeFlow, the general-purpose automation platform I built for engineering operations</a>. The system automated preparation and builds, coordinated staged deployments and kept release status, reports and change-owner testing records together in Slack threads and tracking canvases.</p><p>The orchestration covered 46 deployment groups across development, pre-production, canary and production. Separate workflows handled Linux hosts running Docker Compose and public-cloud environments running Kubernetes. A release owner remained accountable for the process, checking that workflows ran and the release progressed correctly.</p><h2>Safety across an overwhelming amount of information</h2><p>Each deployment group involved approximately 100 metrics, alongside logs and historical comparisons. Reviewing that volume manually made it easy to miss a metric or a relevant log signal, while comparisons also required keeping previous periods available.</p><p>Automation collected the metrics, generated reports and compared post-deployment behavior with immediate pre-deployment, prior-day and prior-week baselines. AI agents assessed release health and whether progression to the next region was appropriate.</p><p>AI assessment, staged progression and human change-owner validation remained distinct controls. If PagerDuty incidents appeared after deployment, automation stopped progression and notified the on-call engineer. Recurring checks continued through soak periods, so safety checks were part of the release process rather than a sequence of dashboards someone had to remember to inspect.</p><h2>The result: shared ownership, safer releases, less manual work</h2><p>Any team member could now own the release process with AI assistance, rather than relying on an operations specialist. The team gained a safer, repeatable process while retaining a named owner and human checks where required.</p><div class="case-result"><p><strong>Approximately 60 hours → 2 hours of hands-on work per two-week release-owner rotation.</strong></p><small>Approximate effort for the person overseeing releases during the rotation.</small></div><p>An engineer no longer had to spend the rotation working almost exclusively on releases. The owner oversaw the automated process instead of manually collecting and reviewing its information.</p><p>Separately, elapsed rollout time decreased from four weeks to three.</p><p><a data-case="edgeflow" href="../edgeflow/">Explore the EdgeFlow platform behind this release process</a>.</p>
-      <p class="case-tags">Release engineering · EdgeFlow · Production AI · Docker Compose · Kubernetes</p>
+  <div class="site-frame">
+    <header class="site-header">
+      <a class="brand" href="../../">Ruslan Botashev<span class="brand-dot">.</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../../#work">Selected Work</a>
+        <a href="../../#experience">Experience</a>
+        <a href="../../writing/">Writing</a>
+        <a href="https://www.linkedin.com/in/botashev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+        <a class="nav-pill" href="../../assets/Ruslan-Botashev-CV.pdf?v=de7cb97529a5" download>Download CV</a>
+      </div>
+    </header>
 
-    </article>
-    <div class="case-footer">
-      <a href="../../#work">All case studies</a>
-      <a href="../../assets/Ruslan-Botashev-CV.pdf?v=c760c6fb476e" download>Download CV</a>
-      <a href="mailto:mail@ruslanbotashev.com">Email</a>
-      <a href="https://www.linkedin.com/in/botashev/">LinkedIn</a>
-      <a href="https://t.me/ruslanbotashev" target="_blank" rel="noopener noreferrer">Telegram</a>
-      <a href="https://github.com/ruslanbotashev">GitHub</a>
-    </div>
-  </main>
+    <main id="main" class="case-main" tabindex="-1">
+      <article class="case-article" id="case-content" aria-labelledby="case-title">
+        <a class="case-back" href="../../#work">← Selected Work</a>
+        <p class="case-eyebrow">Salesforce · EdgeFlow release engineering</p>
+        <h1 id="case-title">AI-assisted guarded releases for Salesforce Edge.</h1>
+        <p class="case-lead">Let any team member own a release. Make the process safer with AI-assisted checks.</p>
+
+        <div class="case-result">
+          <p><strong>Result:</strong> Approximately 60 hours → 2 hours of hands-on work per two-week release-owner rotation across 46 deployment groups. Elapsed rollout time decreased from four weeks to three.</p>
+          <small>Approximate effort for the person overseeing releases during the rotation.</small>
+        </div>
+
+        <h2>Release ownership was the bottleneck</h2>
+        <p>The Salesforce Edge release process was complex enough that only members of the operations team could run it. A dedicated release owner spent a two-week rotation focused almost entirely on releases.</p>
+        <p>My primary goal was to make release ownership a team capability: any team member should be able to lead the process with AI assistance. The second goal was to make releases safer. Edge is Salesforce's tier-0 traffic entry point, where a faulty rollout could disrupt Salesforce globally.</p>
+
+        <h2>A shared, AI-assisted release process</h2>
+        <p>I originated and implemented the release automation as a major use case of <a data-case="edgeflow" href="../edgeflow/">EdgeFlow, the general-purpose automation platform I built for engineering operations</a>. The system automated preparation and builds, coordinated staged deployments and kept release status, reports and change-owner testing records together in Slack threads and tracking canvases.</p>
+        <p>The orchestration covered 46 deployment groups across development, pre-production, canary and production. Separate workflows handled Linux hosts running Docker Compose and public-cloud environments running Kubernetes. A release owner remained accountable for the process, checking that workflows ran and the release progressed correctly.</p>
+
+        <h2>Safety across an overwhelming amount of information</h2>
+        <p>Each deployment group involved approximately 100 metrics, alongside logs and historical comparisons. Reviewing that volume manually made it easy to miss a metric or a relevant log signal, while comparisons also required keeping previous periods available.</p>
+        <p>Automation collected the metrics, generated reports and compared post-deployment behavior with immediate pre-deployment, prior-day and prior-week baselines. AI agents assessed release health and whether progression to the next region was appropriate.</p>
+        <p>AI assessment, staged progression and human change-owner validation remained distinct controls. If PagerDuty incidents appeared after deployment, automation stopped progression and notified the on-call engineer. Recurring checks continued through soak periods, so safety checks were part of the release process rather than a sequence of dashboards someone had to remember to inspect.</p>
+
+        <h2>The result: shared ownership, safer releases, less manual work</h2>
+        <p>Any team member could now own the release process with AI assistance, rather than relying on an operations specialist. The team gained a safer, repeatable process while retaining a named owner and human checks where required.</p>
+        <p>An engineer no longer had to spend the rotation working almost exclusively on releases. The owner oversaw the automated process instead of manually collecting and reviewing its information.</p>
+        <p>Separately, elapsed rollout time decreased from four weeks to three.</p>
+        <p><a data-case="edgeflow" href="../edgeflow/">Explore the EdgeFlow platform behind this release process</a>.</p>
+
+        <p class="case-tags">Release engineering · EdgeFlow · Production AI · Docker Compose · Kubernetes</p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../../#work">Selected Work</a>
+        <a href="mailto:mail@ruslanbotashev.com">mail@ruslanbotashev.com</a>
+        <a href="https://www.linkedin.com/in/botashev/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/ruslanbotashev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://t.me/ruslanbotashev" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://monigrid.com" target="_blank" rel="noopener noreferrer">Monigrid</a>
+        <a href="../../assets/Ruslan-Botashev-CV.pdf?v=de7cb97529a5" download>Download CV (PDF)</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>
