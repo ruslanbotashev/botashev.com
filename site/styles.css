@@ -752,7 +752,8 @@ a:hover {
   color: var(--muted);
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links a[aria-current="page"] {
   color: var(--ink);
 }
 
@@ -790,7 +791,7 @@ a:hover {
   color: var(--accent);
 }
 
-/* Case Study & Writing Pages */
+/* Case Study & Press Pages */
 .case-main {
   max-width: 720px;
   margin-inline: auto;
@@ -1017,7 +1018,7 @@ a:hover {
   color: var(--accent);
 }
 
-/* Writing Page */
+/* Press Page */
 .press-list {
   list-style: none;
   padding: 0;
